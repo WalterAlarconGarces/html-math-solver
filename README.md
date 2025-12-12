@@ -1,6 +1,6 @@
 # Math HTML Interpreter 🧮
 
-Este proyecto es un intérprete de expresiones matemáticas único que permite definir y resolver operaciones aritméticas estructuradas como árboles HTML/XML. Es ideal para visualizar la jerarquía de las operaciones matemáticas.
+Este proyecto es un intérprete de expresiones matemáticas único que permite definir y resolver operaciones aritméticas estructuradas como árboles HTML/XML. Es ideal para visualizar la jerarquía de las operaciones matemáticas **y documentar la lógica detrás de cada paso utilizando comentarios**, lo que facilita la comprensión de cálculos complejos.
 
 ## 📋 Descripción
 
@@ -31,9 +31,11 @@ Para calcular `5 + (-1) + ((3 + 2) * -1 * 2)`:
 
 ```xml
 <Add>
+    <!-- Este es un comentario: Suma de valores -->
     <addend>5</addend>
     <addend isNegative="true">1</addend>
     <addend>
+        <!-- Este es un comentario: Multiplicación de valores -->
         <multiply>
             <factor>
                 <add>
