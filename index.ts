@@ -10,7 +10,7 @@ function evaluateNode(element: Element): number {
 
     switch (tagName) {
         case 'add':
-            // Suma: <Add> <addend>...</addend> </Add> [cite: 3]
+            // Suma: <Add> <addend>...</addend> </Add> 
             const addends = element.children;
             for (let i = 0; i < addends.length; i++) {
                 result += evaluateNode(addends[i]);
@@ -18,7 +18,7 @@ function evaluateNode(element: Element): number {
             break;
 
         case 'multiply':
-            // Multiplicación: <multiply> <factor>...</factor> </multiply> [cite: 9]
+            // Multiplicación: <multiply> <factor>...</factor> </multiply> 
             result = 1;
             const factors = element.children;
             for (let i = 0; i < factors.length; i++) {
@@ -27,7 +27,7 @@ function evaluateNode(element: Element): number {
             break;
 
         case 'subtract':
-            // Resta: <subtract> <minuend>...</minuend> <subtrahend>...</subtrahend> </subtract> [cite: 15]
+            // Resta: <subtract> <minuend>...</minuend> <subtrahend>...</subtrahend> </subtract> 
             const minuendEl = element.querySelector('minuend');
             const subtrahendEl = element.querySelector('subtrahend');
 
@@ -38,7 +38,7 @@ function evaluateNode(element: Element): number {
             break;
 
         case 'divide':
-            // División: <divide> <dividend>...</dividend> <divisor>...</divisor> </divide> [cite: 20]
+            // División: <divide> <dividend>...</dividend> <divisor>...</divisor> </divide> 
             const dividendEl = element.querySelector('dividend');
             const divisorEl = element.querySelector('divisor');
 
@@ -49,7 +49,7 @@ function evaluateNode(element: Element): number {
             result = valDividend / valDivisor;
             break;
 
-        // Elementos que contienen valores o sub-operaciones [cite: 26-32]
+        // Elementos que contienen valores o sub-operaciones 
         case 'addend':
         case 'factor':
         case 'minuend':
@@ -76,7 +76,7 @@ function evaluateNode(element: Element): number {
             break;
     }
 
-    // Aplicar signo negativo si el atributo isNegative es true [cite: 5, 11, 17]
+    // Aplicar signo negativo si el atributo isNegative es true 
     const isNegative = element.getAttribute('isNegative');
     if (isNegative === 'true') {
         result = result * -1;
@@ -89,7 +89,7 @@ function processMathFile(filePath: string) {
     try {
         const htmlContent = fs.readFileSync(filePath, 'utf-8');
         const dom = new JSDOM(htmlContent);
-        const document = dom.window.document; // [cite: 1]
+        const document = dom.window.document;
 
         // Procesar cada operación matemática raíz encontrada en el body
         const rootElements = document.body.children;
@@ -111,5 +111,5 @@ function processMathFile(filePath: string) {
 }
 
 // Configuración
-const fileName = 'math_input.html'; // Nombre del archivo dummy creado anteriormente
+const fileName = 'math_input.html'; // Nombre del archivo
 processMathFile(fileName);
