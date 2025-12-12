@@ -1,0 +1,63 @@
+<Add>
+    <!-- Term 1: ((100 - 20) / (2 * 4)) * ((5 + 5 + 5) - (3 * 2)) -->
+    <!-- Expected: (80 / 8) * (15 - 6) = 10 * 9 = 90 -->
+    <addend>
+        <multiply>
+            <factor>
+                <divide>
+                    <dividend>
+                        <subtract>
+                            <minuend>100</minuend>
+                            <subtrahend>20</subtrahend>
+                        </subtract>
+                    </dividend>
+                    <divisor>
+                        <multiply>
+                            <factor>2</factor>
+                            <factor>4</factor>
+                        </multiply>
+                    </divisor>
+                </divide>
+            </factor>
+            <factor>
+                <subtract>
+                    <minuend>
+                        <add>
+                            <addend>5</addend>
+                            <addend>5</addend>
+                            <addend>5</addend>
+                        </add>
+                    </minuend>
+                    <subtrahend>
+                        <multiply>
+                            <factor>3</factor>
+                            <factor>2</factor>
+                        </multiply>
+                    </subtrahend>
+                </subtract>
+            </factor>
+        </multiply>
+    </addend>
+
+    <!-- Term 2: (-50 * -2) = 100 -->
+    <addend>
+        <multiply>
+            <factor isNegative="true">50</factor>
+            <factor isNegative="true">2</factor>
+        </multiply>
+    </addend>
+
+    <!-- Term 3: Nested operations with negative zero check (safe) -->
+    <!-- (1000 / 10) - 100 = 0 -->
+    <addend>
+        <subtract>
+            <minuend>
+                <divide>
+                    <dividend>1000</dividend>
+                    <divisor>10</divisor>
+                </divide>
+            </minuend>
+            <subtrahend>100</subtrahend>
+        </subtract>
+    </addend>
+</Add>
